@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+build_log.txt
+*.spec.bak
+.claude/settings.local.json

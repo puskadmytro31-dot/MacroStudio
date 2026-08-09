@@ -1,0 +1,1032 @@
+/* =========================================================================
+   MacroStudio — dark IDE-style theme.
+   Strictly grayscale — no hue anywhere in the app, including status/error
+   states. Emphasis and severity are expressed through value (how light or
+   dark) and weight (bold, filled chips) instead of color.
+   Palette:
+     #131416  sidebar, darkest chrome
+     #17181a  app background / editor
+     #1a1b1e..#1e1f22  panels, top bar, cards
+     #232428..#2c2d31  raised surfaces, inputs, hover, borders
+     #3a3b40..#4a4b52  stronger borders / scrollbars / active outlines
+     #6a6c72..#8b8d93  muted / secondary text
+     #c7c8cc..#dcdde0  secondary / body text
+     #f2f2f3..#ffffff  primary text, brightest emphasis (errors, active
+                        states) and filled light buttons
+   ========================================================================= */
+
+* {
+    font-family: "Segoe UI", "Inter", sans-serif;
+    font-size: 13px;
+    color: #f2f2f3;
+}
+
+QMainWindow, QDialog, QWidget {
+    background-color: #17181a;
+}
+
+QMainWindow::separator {
+    background: #2c2d31;
+    width: 1px;
+    height: 1px;
+}
+
+/* QLabel is a QWidget subclass, so without this it would inherit the
+   solid app background above and paint its own background rectangle
+   behind every bit of text — visibly mismatched against whatever
+   panel/card/footer it actually sits on. Specific labels that DO want
+   a filled background (badges, pills, dots — anything with its own
+   #objectName rule below) still override this, since a more specific
+   selector always wins. */
+QLabel {
+    background: transparent;
+}
+
+/* ---------- Sidebar ---------- */
+QWidget#sidebar {
+    background-color: #131416;
+    border-right: 1px solid #232428;
+}
+
+QLabel#sidebarBrandName {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+QPushButton#navButton {
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 9px 12px;
+    text-align: left;
+    color: #a9abb1;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+QPushButton#navButton:hover {
+    background-color: #1e1f22;
+    color: #f2f2f3;
+}
+
+QPushButton#navButton:checked {
+    background-color: #232428;
+    color: #ffffff;
+    border-color: #2c2d31;
+}
+
+QFrame#sidebarDivider {
+    background-color: #232428;
+    max-height: 1px;
+    min-height: 1px;
+}
+
+QWidget#sidebarFooter {
+    background-color: #1e1f22;
+    border: 1px solid #2c2d31;
+    border-radius: 10px;
+}
+
+QLabel#brandAvatar {
+    background: transparent;
+}
+
+QLabel#brandTitle {
+    color: #f2f2f3;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+QLabel#brandVersion {
+    color: #8b8d93;
+    font-size: 11px;
+}
+
+/* ---------- Top bar ---------- */
+QWidget#topBar {
+    background-color: #16171a;
+    border-bottom: 1px solid #232428;
+}
+
+QPushButton#iconButton {
+    background-color: #1b1c20;
+    border: 1px solid #282a30;
+    border-radius: 10px;
+    color: #b0b2b8;
+    font-size: 19px;
+    font-weight: 600;
+    padding: 0px;
+}
+
+QPushButton#iconButton:hover {
+    background-color: #282a30;
+    border-color: #464950;
+    color: #ffffff;
+}
+
+QPushButton#iconButton:disabled {
+    color: #45464b;
+}
+
+QLineEdit#searchBox {
+    background-color: #1b1c20;
+    border: 1px solid #292b30;
+    border-radius: 10px;
+    padding: 0px 14px;
+    color: #f2f2f3;
+}
+
+QLineEdit#searchBox:focus {
+    background-color: #1e1f22;
+    border-color: #5b5e65;
+}
+
+/* ---------- Run / Stop / Confirm buttons ---------- */
+QPushButton#runButton {
+    background-color: #ffffff;
+    color: #131416;
+    border: 1px solid #f2f2f3;
+    border-radius: 10px;
+    padding: 0px 20px;
+    font-weight: 600;
+}
+
+QPushButton#runButton:hover { background-color: #ffffff; }
+QPushButton#runButton:pressed { background-color: #c9cacd; }
+QPushButton#runButton:disabled { background-color: #2c2d31; color: #6a6c72; border-color: #2c2d31; }
+
+QPushButton#stopButton {
+    background-color: #1b1c20;
+    color: #f2f2f3;
+    border: 1px solid #2c2d31;
+    border-radius: 10px;
+    padding: 0px 20px;
+    font-weight: 600;
+}
+
+QPushButton#stopButton:hover { background-color: #2a2b2f; border-color: #f2f2f3; color: #ffffff; }
+QPushButton#stopButton:pressed { background-color: #232428; }
+QPushButton#stopButton:disabled { color: #6a6c72; border-color: #232428; }
+
+QPushButton#confirmButton {
+    background-color: #232428;
+    color: #f2f2f3;
+    border: 1px solid #3a3b40;
+    border-radius: 9px;
+    padding: 7px 14px;
+    font-weight: 600;
+}
+
+QPushButton#confirmButton:hover { background-color: #2a2b2f; border-color: #f2f2f3; }
+QPushButton#confirmButton:pressed { background-color: #1e1f22; }
+
+/* ---------- Activation status strip ---------- */
+
+QLabel#dialogTitle {
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    padding-bottom: 4px;
+}
+
+QLabel#hintLabel {
+    color: #8b8d93;
+    font-size: 11px;
+}
+
+/* ---------- Generic text inputs ---------- */
+QPlainTextEdit, QLineEdit {
+    background-color: #1c1d20;
+    border: 1px solid #2c2d31;
+    border-radius: 9px;
+    padding: 8px;
+    selection-background-color: #3a3b40;
+    selection-color: #ffffff;
+}
+
+QPlainTextEdit:focus, QLineEdit:focus {
+    border: 1px solid #4a4b52;
+}
+
+QTextEdit, QTextBrowser {
+    background-color: #1c1d20;
+    border: 1px solid #2c2d31;
+    border-radius: 9px;
+    padding: 8px;
+    selection-background-color: #3a3b40;
+    selection-color: #ffffff;
+}
+
+QTextEdit:focus, QTextBrowser:focus {
+    border: 1px solid #3a3b40;
+}
+
+/* The help document reads as a page, not an input: no frame, and the same
+   background as the rest of the app so the section headings (which paint
+   their own #232428 bar) actually stand out against it. */
+QTextBrowser#helpBrowser {
+    background-color: #17181a;
+    border: none;
+    border-radius: 0px;
+    padding: 0px 4px;
+    /* The generic QTextBrowser selection-background-color (#3a3b40) sits
+       almost flush with this page's own greys (#232428 heading bars,
+       #2c2d31 table borders), so a text selection reads as a stray solid
+       box rather than a highlight — a translucent wash instead makes it
+       unmistakably an overlay on top of whatever's underneath. */
+    selection-background-color: rgba(255, 255, 255, 40);
+    selection-color: #ffffff;
+}
+
+QLineEdit::placeholder {
+    color: #6a6c72;
+}
+
+/* ---------- Editor (no border — sits directly under the file-tab bar) --- */
+QPlainTextEdit#codeEditor {
+    background-color: #17181a;
+    border: none;
+    border-radius: 0px;
+    padding: 10px;
+}
+
+/* ---------- File tab bar (open scripts) ---------- */
+QTabWidget#fileTabs::pane {
+    border: none;
+    background-color: #17181a;
+}
+
+QTabWidget#fileTabs > QTabBar::tab {
+    background: #131416;
+    border: 1px solid #232428;
+    border-bottom: none;
+    padding: 8px 14px;
+    margin-right: 2px;
+    color: #8b8d93;
+}
+
+QTabWidget#fileTabs > QTabBar::tab:hover {
+    color: #d4d5d8;
+}
+
+QTabWidget#fileTabs > QTabBar::tab:selected {
+    background: #17181a;
+    color: #ffffff;
+    border-bottom: 2px solid #ffffff;
+}
+
+QTabWidget#fileTabs QTabBar::tab {
+    padding-right: 26px;
+}
+
+QPushButton#tabCloseButton {
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    padding: 0px;
+}
+
+QPushButton#tabCloseButton:hover {
+    background-color: #2c2d31;
+}
+
+QPushButton#addTabButton {
+    background-color: #1e1f22;
+    border: 1px solid #2c2d31;
+    border-radius: 8px;
+    padding: 0px;
+}
+
+QPushButton#addTabButton:hover {
+    background-color: #2a2b2f;
+    border-color: #4a4b52;
+}
+
+/* ---------- Console panel ---------- */
+QWidget#consolePanel {
+    background-color: #17181a;
+}
+
+/* Same background as consoleSurface itself (not a shade of its own) —
+   an earlier version tinted this bar slightly lighter than the frame
+   around it, which read as a mismatched panel stuck on top instead of
+   part of the same surface. Only the bottom border marks it as a
+   separate row. */
+QWidget#consoleMenuBar {
+    background-color: #17181a;
+    border: none;
+    border-bottom: 1px solid #2c2d31;
+    border-top-left-radius: 9px;
+    border-top-right-radius: 9px;
+}
+
+QPushButton#consoleSwitch {
+    background-color: transparent;
+    border: 1px solid #2c2d31;
+    border-radius: 7px;
+    padding: 6px 14px;
+    min-width: 72px;
+    color: #8b8d93;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton#consoleSwitch:checked {
+    background-color: #26282c;
+    border: 1px solid #4a4b52;
+    color: #ffffff;
+}
+
+QPushButton#consoleSwitch:hover {
+    border: 1px solid #4a4b52;
+    color: #ffffff;
+}
+
+
+/* One evenly bordered, rounded frame running from the Console/Errors
+   switches at the top down to the log text at the bottom, so the panel
+   reads as a single self-contained terminal window rather than text
+   floating loose inside the page. */
+QWidget#consoleSurface {
+    background-color: #17181a;
+    border: 1px solid #2c2d31;
+    border-radius: 9px;
+}
+
+QPlainTextEdit#consoleView {
+    background-color: transparent;
+    border: none;
+    border-bottom-left-radius: 9px;
+    border-bottom-right-radius: 9px;
+    padding: 12px;
+    font-family: "Cascadia Mono", "Consolas", monospace;
+    font-size: 12px;
+    color: #c7c8cc;
+    selection-background-color: #3a3d44;
+}
+
+/* Same pill as consoleSwitch (border, radius, padding, type scale) so the
+   header reads as one row of three matching buttons — Console / Errors /
+   Clear — instead of two tab pills plus a separate icon-ghost button. */
+QPushButton#clearConsoleButton {
+    background-color: transparent;
+    border: 1px solid #2c2d31;
+    border-radius: 7px;
+    padding: 6px 14px;
+    color: #8b8d93;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton#clearConsoleButton:hover {
+    background-color: #26282c;
+    border-color: #4a4b52;
+    color: #ffffff;
+}
+
+/* ---------- Tabs (generic, e.g. settings) ---------- */
+QTabWidget::pane {
+    border: 1px solid #2c2d31;
+    border-radius: 9px;
+    top: -1px;
+    background-color: #1a1b1e;
+}
+
+QTabBar::tab {
+    background: #1c1d20;
+    border: 1px solid #2c2d31;
+    border-bottom: none;
+    border-top-left-radius: 7px;
+    border-top-right-radius: 7px;
+    padding: 7px 18px;
+    margin-right: 3px;
+    color: #8b8d93;
+}
+
+QTabBar::tab:hover {
+    color: #d4d5d8;
+}
+
+QTabBar::tab:selected {
+    background: #232428;
+    color: #ffffff;
+    border-bottom: 2px solid #ffffff;
+}
+
+/* ---------- Generic buttons ---------- */
+QPushButton {
+    background-color: #1e1f22;
+    border: 1px solid #2c2d31;
+    border-radius: 9px;
+    padding: 7px 16px;
+    color: #f2f2f3;
+}
+
+QPushButton:hover {
+    background-color: #2a2b2f;
+    color: #ffffff;
+    border-color: #4a4b52;
+}
+
+QPushButton:pressed {
+    background-color: #1a1b1e;
+    color: #ffffff;
+}
+
+QPushButton:default {
+    background-color: #f2f2f3;
+    color: #131416;
+    border-color: #f2f2f3;
+}
+
+QPushButton:disabled {
+    background-color: #1a1b1e;
+    color: #4a4b52;
+    border-color: #202124;
+}
+
+/* ---------- Cards (Home page / Scripts page) ---------- */
+QWidget#homeCard, QWidget#scriptCard {
+    background-color: #1c1d20;
+    border: 1px solid #232428;
+    border-radius: 12px;
+}
+
+QWidget#homeCard:hover, QWidget#scriptCard:hover {
+    border-color: #4a4b52;
+    background-color: #1e1f22;
+}
+
+QLabel#scriptCardTitle {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+QLabel#scriptCardDesc {
+    color: #8b8d93;
+    font-size: 11px;
+}
+
+/* Home cards are only three, filling a much larger page than the Scripts
+   list's many small cards — bigger text reads as intentional rather than
+   the page just having leftover empty space around tiny buttons. */
+QLabel#homeCardTitle {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+QLabel#homeCardDesc {
+    color: #8b8d93;
+    font-size: 12px;
+}
+
+QLabel#pageTitle {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+QLabel#pageSubtitle {
+    color: #8b8d93;
+    font-size: 12px;
+}
+
+QLabel#scriptBadge {
+    background-color: #232428;
+    color: #c7c8cc;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+}
+
+/* ---------- Lists ---------- */
+QListWidget {
+    background-color: #1c1d20;
+    border: 1px solid #2c2d31;
+    border-radius: 9px;
+    outline: none;
+}
+
+QListWidget::item {
+    padding: 9px 10px;
+    border-radius: 6px;
+    color: #dcdcdc;
+}
+
+QListWidget::item:hover {
+    background-color: #232428;
+}
+
+QListWidget::item:selected {
+    background-color: #2a2b2f;
+    color: #ffffff;
+    border: 1px solid #4a4b52;
+}
+
+/* ---------- Status bar ---------- */
+QStatusBar {
+    background-color: #131416;
+    color: #8b8d93;
+    border-top: 1px solid #232428;
+    font-size: 11px;
+}
+
+QStatusBar::item {
+    border: none;
+}
+
+QLabel#statusSegment {
+    color: #8b8d93;
+    font-size: 11px;
+}
+
+/* ---------- Splitter ---------- */
+QSplitter::handle {
+    background-color: #232428;
+}
+
+QSplitter::handle:hover {
+    background-color: #3a3b40;
+}
+
+/* ---------- Scrollbars ---------- */
+QScrollBar:vertical {
+    background: #1c1d20;
+    width: 11px;
+    border-radius: 5px;
+    margin: 2px;
+}
+
+QScrollBar::handle:vertical {
+    background: #35363b;
+    border-radius: 5px;
+    min-height: 28px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #52545a;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar:horizontal {
+    background: #1c1d20;
+    height: 11px;
+    border-radius: 5px;
+    margin: 2px;
+}
+
+QScrollBar::handle:horizontal {
+    background: #35363b;
+    border-radius: 5px;
+    min-width: 28px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background: #52545a;
+}
+
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    width: 0px;
+}
+
+/* ---------- Combo / spin boxes ---------- */
+QComboBox, QSpinBox, QDoubleSpinBox {
+    background-color: #2a2b2f;
+    border: 1px solid #3a3b40;
+    border-radius: 9px;
+    padding: 5px 10px;
+    color: #f2f2f3;
+}
+
+QComboBox:hover, QSpinBox:hover, QDoubleSpinBox:hover {
+    border-color: #4a4b52;
+}
+
+QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus {
+    border-color: #f2f2f3;
+}
+
+QComboBox:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled {
+    color: #63656b;
+    border-color: #242529;
+}
+
+QSpinBox::up-button, QSpinBox::down-button,
+QDoubleSpinBox::up-button, QDoubleSpinBox::down-button {
+    width: 0px;
+    border: none;
+}
+
+QComboBox::drop-down {
+    width: 0px;
+    border: none;
+}
+
+QComboBox::down-arrow {
+    image: none;
+    width: 0px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #2a2b2f;
+    border: 1px solid #3a3b40;
+    border-radius: 6px;
+    selection-background-color: #3a3b40;
+    selection-color: #ffffff;
+    outline: none;
+    padding: 4px;
+}
+
+/* ---------- Checkboxes ---------- */
+/* Fusion paints its own default (light) widget background behind a
+   QCheckBox's label unless told otherwise — nothing else in this file
+   targets the plain QCheckBox class itself (only its ::indicator sub-
+   control below), so without this its label sat on a faint box that
+   didn't match the dark card/page behind it. */
+QCheckBox {
+    background: transparent;
+    color: #c7c8cc;
+}
+
+QCheckBox::indicator {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1px solid #3a3b40;
+    background: #1c1d20;
+}
+
+QCheckBox::indicator:hover {
+    border-color: #6a6c72;
+}
+
+QCheckBox::indicator:checked {
+    background-color: #f2f2f3;
+    border-color: #f2f2f3;
+}
+
+/* ---------- Menus ---------- */
+QMenu {
+    background-color: #1c1d20;
+    border: 1px solid #2c2d31;
+    border-radius: 8px;
+    color: #f2f2f3;
+    padding: 4px;
+}
+
+QMenu::item {
+    padding: 6px 22px;
+    border-radius: 5px;
+}
+
+QMenu::item:selected {
+    background-color: #2a2b2f;
+    color: #ffffff;
+}
+
+QMenu::separator {
+    height: 1px;
+    background: #2c2d31;
+    margin: 4px 6px;
+}
+
+/* ---------- Tooltips ---------- */
+QToolTip {
+    background-color: #232428;
+    color: #f2f2f3;
+    border: 1px solid #3a3b40;
+    border-radius: 6px;
+    padding: 5px 8px;
+}
+
+/* ---------- Settings dialog: section list + footer bar ---------- */
+QWidget#settingsFooter {
+    border-top: 1px solid #2c2d31;
+}
+
+QScrollArea#bindingsScroll {
+    border: none;
+    background: transparent;
+}
+
+QWidget#bindingRow {
+    background-color: #1a1b1e;
+    border: 1px solid #232428;
+    border-radius: 9px;
+}
+
+/* ---------- In-window modal overlay (New script / Reset confirm) ------- */
+QWidget#modalScrim {
+    background-color: rgba(10, 11, 12, 0.62);
+}
+
+QFrame#newScriptCard {
+    background-color: #1c1d20;
+    border: 1px solid #2c2d31;
+    border-radius: 14px;
+}
+
+QLineEdit#overlayNameEdit {
+    background-color: #17181a;
+    border: 1px solid #3a3b40;
+    border-radius: 9px;
+    padding: 9px 10px;
+    font-size: 14px;
+}
+
+QLineEdit#overlayNameEdit[invalid="true"] {
+    border: 2px solid #f2f2f3;
+}
+
+QLabel#errorLabel {
+    color: #f2f2f3;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+QPushButton#primaryButton {
+    background-color: #f2f2f3;
+    color: #131416;
+    border-color: #f2f2f3;
+    font-weight: 600;
+}
+
+QPushButton#primaryButton:hover { background-color: #ffffff; }
+QPushButton#primaryButton:pressed { background-color: #c9cacd; }
+
+QPushButton#dangerButton {
+    background-color: #f2f2f3;
+    color: #131416;
+    border: 1px solid #f2f2f3;
+    font-weight: 600;
+}
+
+QPushButton#dangerButton:hover { background-color: #ffffff; }
+QPushButton#dangerButton:pressed { background-color: #c9cacd; }
+
+QPushButton#smallGhostButton {
+    background-color: transparent;
+    border: 1px solid #2c2d31;
+    border-radius: 7px;
+    padding: 0px;
+}
+
+QPushButton#smallGhostButton:hover {
+    background-color: #232428;
+    border-color: #4a4b52;
+}
+
+/* Clear-bind buttons (hotkey rows, both the per-script card and the
+   regular Settings page): a rounded square — same corner language as
+   the hotkey field it sits next to (hotkeyFieldButton, radius 9) and
+   the dialog buttons (dialogGhostButton, radius 10) — rather than a
+   full circle, so it reads as part of the same row instead of a
+   separate pill-shaped control. One shared rule, so both places stay
+   in sync automatically. */
+QPushButton#clearBindButton {
+    background-color: transparent;
+    border: 1px solid #2c2d31;
+    border-radius: 10px;
+    padding: 0px;
+}
+
+QPushButton#clearBindButton:hover {
+    background-color: #2a2b2f;
+    border-color: #5a5c63;
+}
+
+QPushButton#clearBindButton:pressed {
+    background-color: #232428;
+    border-color: #6a6c73;
+}
+
+/* ---------- Settings page (single scroll, symmetric rows) --------------- */
+QLabel#settingsSectionTitle {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    padding-top: 4px;
+}
+
+QWidget#settingsRow {
+    min-height: 34px;
+}
+
+QPushButton#langPill {
+    background-color: #1c1d20;
+    border: 1px solid #2c2d31;
+    border-radius: 9px;
+    padding: 8px 10px;
+    color: #c7c8cc;
+    font-weight: 600;
+}
+
+QPushButton#langPill:hover {
+    border-color: #4a4b52;
+    color: #ffffff;
+}
+
+QPushButton#langPill:checked {
+    background-color: #f2f2f3;
+    color: #131416;
+    border-color: #f2f2f3;
+}
+
+/* ---------- Sliders (font size / interface size / mouse speed) --------- */
+QSlider#settingsSlider {
+    background: transparent;
+    min-height: 20px;
+}
+
+QSlider#settingsSlider::groove:horizontal {
+    height: 5px;
+    background: #232428;
+    border: 1px solid #2c2d31;
+    border-radius: 3px;
+}
+
+QSlider#settingsSlider::sub-page:horizontal {
+    height: 5px;
+    background: #6a6c73;
+    border: 1px solid #6a6c73;
+    border-radius: 3px;
+}
+
+QSlider#settingsSlider::add-page:horizontal {
+    height: 5px;
+    background: #232428;
+    border: 1px solid #2c2d31;
+    border-radius: 3px;
+}
+
+QSlider#settingsSlider::handle:horizontal {
+    width: 18px;
+    height: 18px;
+    margin: -7px 0;
+    background: #ffffff;
+    border: 1px solid #c7c8cc;
+    border-radius: 9px;
+}
+
+QSlider#settingsSlider::handle:horizontal:hover {
+    background: #ffffff;
+    border: 2px solid #7a7c82;
+    margin: -8px -1px;
+    width: 18px;
+    height: 18px;
+}
+
+QSlider#settingsSlider::handle:horizontal:pressed {
+    background: #d4d5d8;
+    border-color: #d4d5d8;
+}
+
+QSlider#settingsSlider::groove:horizontal:disabled,
+QSlider#settingsSlider::add-page:horizontal:disabled {
+    background: #1a1b1e;
+    border-color: #232428;
+}
+
+QSlider#settingsSlider::sub-page:horizontal:disabled {
+    background: #3a3b40;
+    border-color: #3a3b40;
+}
+
+QSlider#settingsSlider::handle:horizontal:disabled {
+    background: #4a4b52;
+    border-color: #3a3b40;
+}
+
+QPushButton#hotkeyFieldButton {
+    background-color: #2a2b2f;
+    border: 1px solid #3a3b40;
+    border-radius: 9px;
+    padding: 7px 16px;
+    color: #f2f2f3;
+    text-align: left;
+}
+
+QPushButton#hotkeyFieldButton:hover {
+    border-color: #4a4b52;
+}
+
+QPushButton#hotkeyFieldButton:pressed {
+    background-color: #232428;
+}
+
+/* Same footprint as hotkeyFieldButton (fills the value column, same
+   border/radius/padding) but for an action rather than a value display —
+   centered content instead of text-align: left, so icon + label don't
+   hug the left edge and leave a lopsided gap on the right. */
+QPushButton#settingsActionButton {
+    background-color: #2a2b2f;
+    border: 1px solid #3a3b40;
+    border-radius: 9px;
+    padding: 7px 16px;
+    color: #f2f2f3;
+    text-align: center;
+}
+
+QPushButton#settingsActionButton:hover {
+    border-color: #4a4b52;
+}
+
+QPushButton#settingsActionButton:pressed {
+    background-color: #232428;
+}
+
+QLabel#sliderBadge {
+    background-color: #2a2b2f;
+    border: 1px solid #3a3b40;
+    border-radius: 7px;
+    color: #c7c8cc;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 0;
+}
+
+/* ---------- Help page first-run banner ---------------------------------- */
+QWidget#helpBanner {
+    background-color: #1c1d20;
+    border: 1px solid #2c2d31;
+    border-radius: 10px;
+}
+
+/* ---------- Home / script card trailing icon ---------------------------- */
+QLabel#homeCardIcon {
+    background: transparent;
+}
+
+/* ---------- Script Settings dialog card --------------------------------- */
+QFrame#scriptSettingsCard {
+    background-color: #1c1d20;
+    border: 1px solid #333338;
+    border-radius: 16px;
+}
+
+/* Hairline separators between the card's rows (title / hotkey / toggles /
+   sliders / action speed / buttons). These sit directly on the card's own
+   QVBoxLayout with no side margins, so the line runs the full card width
+   while each row above/below keeps its own left/right content padding —
+   the "full-bleed divider, padded content" look. */
+QFrame#scriptCardDivider {
+    background-color: #2c2d31;
+    max-height: 1px;
+    min-height: 1px;
+    border: none;
+}
+
+/* Plain layout-only wrapper rows inside the card (the hotkey/clear-button
+   row, the mouse-speed slider row, the click-speed rows, the block-input /
+   override-motion toggle rows, the icon+label header) are bare QWidgets.
+   Without this they'd inherit the global "QWidget { background-color:
+   #17181a; }" rule above and each paint its own opaque rectangle in the
+   app's base shade — visibly darker than the card's own #1c1d20 — right
+   behind the buttons, the slider and the toggle switches. Keeping them
+   transparent lets the card's single background show through everywhere. */
+QWidget#cardTransparentRow {
+    background: transparent;
+}
+
+QLabel#settingsSectionLabel {
+    color: #a9abb1;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+QLabel#toggleLabel {
+    background: transparent;
+    color: #f2f2f3;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Cancel, on the script settings card: no filled background (it was
+   nearly the same shade as the card behind it, reading as a stray dark
+   panel) — just an outline, filled only on hover/press. */
+QPushButton#dialogGhostButton {
+    background: transparent;
+    border: 1px solid #333338;
+    border-radius: 10px;
+    padding: 7px 18px;
+    color: #c7c8cc;
+}
+
+QPushButton#dialogGhostButton:hover {
+    background-color: #232428;
+    border-color: #52545a;
+    color: #ffffff;
+}
+
+QPushButton#dialogGhostButton:pressed {
+    background-color: #17181a;
+}
+
